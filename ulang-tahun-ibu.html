@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat Ulang Tahun, Ibu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3FFF8;--ink:#0C3B2B;--soft:#3F6B59;--leaf:#12A66B;--mint:#CFF4DF;--lemon:#FFE45C;--berry:#FF5C7A;--card:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08231A;--ink:#E6FFF1;--soft:#9CCDB6;--leaf:#3DDC97;--mint:#10402F;--lemon:#FFE45C;--berry:#FF7D95;--card:#0E3326;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08231A;--ink:#E6FFF1;--soft:#9CCDB6;--leaf:#3DDC97;--mint:#10402F;--lemon:#FFE45C;--berry:#FF7D95;--card:#0E3326;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:1.05rem;line-height:1.65}
+h1,h2{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.02;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.hero{display:grid;gap:12px;padding:44px 0 56px;align-items:center}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr .9fr;padding:80px 0}}
+h1{font-size:clamp(2.8rem,10vw,5.6rem);font-weight:800}
+h1 span{display:block;color:var(--leaf)}
+.lead{max-width:34ch;color:var(--soft);margin:18px 0 26px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:999px;padding:14px 26px;background:var(--ink);color:var(--bg);transition:transform .15s}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.stage{position:relative;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--lemon);opacity:.9}
+.stage svg{position:relative;width:min(100%,380px);height:auto}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.2s ease-in-out infinite alternate;transition:opacity .3s,transform .3s}
+.flame:nth-of-type(2){animation-delay:.3s}.flame:nth-of-type(3){animation-delay:.6s}
+.off .flame{opacity:0;transform:scale(.2);animation:none}
+@keyframes fl{from{transform:scale(1,1)}to{transform:scale(.88,1.12) rotate(-3deg)}}
+#pesan{min-height:3.4em;color:var(--leaf);font-weight:600;margin:16px 0 0;max-width:36ch}
+section{padding:56px 0}
+h2{font-size:clamp(1.9rem,6vw,3rem);margin-bottom:26px}
+.band{background:var(--mint)}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid article{background:var(--card);border-radius:22px;padding:24px}
+.grid article:nth-child(2){border-radius:60px 22px 22px 22px}
+.grid article:nth-child(3){border-radius:22px 22px 60px 22px}
+.grid h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;margin:0 0 8px}
+.grid p{margin:0;color:var(--soft)}
+.kado{display:grid;justify-items:start;gap:6px;background:none;color:var(--ink);padding:0;border-radius:24px}
+.kado svg{width:210px;height:auto}
+.kado .tutup{transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:left bottom}
+.kado.buka .tutup{transform:translate(-16px,-48px) rotate(-18deg)}
+.surat{max-width:520px;background:var(--card);border-radius:22px;padding:24px 24px 12px;margin-top:20px;border-left:6px solid var(--berry)}
+.surat p{margin:0 0 12px}
+.surat[hidden]{display:none}
+footer{padding:36px 0 48px;color:var(--soft);text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="cf" aria-hidden="true"></canvas>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Selamat ulang tahun, <span data-nama>Ibu</span></h1>
+    <p class="lead">Hari ini semuanya tentang Ibu. Tiup lilinnya dulu, baru buka kejutan di bawah.</p>
+    <button id="tiup" type="button">Tiup lilinnya</button>
+    <p id="pesan" aria-live="polite"></p>
+  </div>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 320 340" role="img" aria-label="Kue ulang tahun dengan tiga lilin">
+      <ellipse cx="160" cy="316" rx="130" ry="14" fill="#0C3B2B" opacity=".12"/>
+      <rect x="40" y="226" width="240" height="84" rx="18" fill="#12A66B"/>
+      <path d="M40 252c20 22 40-6 60 10s40-6 60 10 40-6 60 10 40-6 60 10v8H40z" fill="#CFF4DF"/>
+      <rect x="70" y="162" width="180" height="70" rx="16" fill="#FF5C7A"/>
+      <path d="M70 186c15 18 30-4 45 8s30-4 45 8 30-4 45 8 30-4 45 8v14H70z" fill="#FFF" opacity=".92"/>
+      <g fill="#FFE45C"><circle cx="100" cy="214" r="5"/><circle cx="160" cy="218" r="5"/><circle cx="220" cy="214" r="5"/></g>
+      <rect x="104" y="112" width="10" height="52" rx="4" fill="#FFE45C"/>
+      <rect x="155" y="104" width="10" height="60" rx="4" fill="#FFFFFF"/>
+      <rect x="206" y="112" width="10" height="52" rx="4" fill="#FFE45C"/>
+      <g id="api">
+        <path class="flame" d="M109 78c10 12 10 24 0 30-10-6-10-18 0-30z" fill="#FF9F1C"/>
+        <path class="flame" d="M160 70c10 12 10 24 0 30-10-6-10-18 0-30z" fill="#FF9F1C"/>
+        <path class="flame" d="M211 78c10 12 10 24 0 30-10-6-10-18 0-30z" fill="#FF9F1C"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Yang kami syukuri dari Ibu</h2>
+    <div class="grid">
+      <article><h3>Sabarnya</h3><p>Ibu selalu punya waktu untuk mendengar, bahkan saat Ibu sendiri sedang lelah.</p></article>
+      <article><h3>Masakannya</h3><p>Rumah paling terasa seperti rumah kalau ada masakan Ibu di meja makan.</p></article>
+      <article><h3>Doanya</h3><p>Banyak hal baik di hidup kami datang dari doa yang diam-diam Ibu panjatkan.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 id="bag-kado">Ada kado buat Ibu</h2>
+    <button id="kado" class="kado" type="button" aria-expanded="false" aria-controls="isi-kado">
+      <svg viewBox="0 0 200 180" aria-hidden="true">
+        <rect x="30" y="84" width="140" height="86" rx="8" fill="#12A66B"/>
+        <rect x="90" y="84" width="20" height="86" fill="#FFE45C"/>
+        <g class="tutup">
+          <rect x="20" y="56" width="160" height="32" rx="8" fill="#FF5C7A"/>
+          <rect x="90" y="56" width="20" height="32" fill="#FFE45C"/>
+          <circle cx="80" cy="46" r="14" fill="#FFE45C"/><circle cx="120" cy="46" r="14" fill="#FFE45C"/><circle cx="100" cy="52" r="8" fill="#FF5C7A"/>
+        </g>
+      </svg>
+      <span id="label-kado">Buka kadonya</span>
+    </button>
+    <div id="isi-kado" class="surat" hidden>
+      <p>Terima kasih sudah jadi tempat pulang buat kami, di hari baik maupun hari berat.</p>
+      <p>Semoga tahun ini Ibu dikelilingi sehat, tawa, dan semua hal yang Ibu doakan untuk orang lain.</p>
+      <p>Kami sayang Ibu, hari ini dan seterusnya.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Dibuat dengan sayang untuk <span data-nama>Ibu</span>.</footer>
+
+<script>
+// Ubah nama di sini kalau mau diganti, misalnya "Mama" atau "Bunda"
+const NAMA = "Ibu";
+document.querySelectorAll("[data-nama]").forEach(e => e.textContent = NAMA);
+
+// Confetti
+const cv = document.getElementById("cf"), cx = cv.getContext("2d");
+let ps = [], raf = 0;
+function fit(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener("resize", fit); fit();
+function boom(){
+  const cols = ["#12A66B","#FFE45C","#FF5C7A","#CFF4DF","#3DDC97"], d = devicePixelRatio;
+  for (let i = 0; i < 140; i++) ps.push({
+    x: cv.width / 2, y: cv.height * .35,
+    vx: (Math.random() - .5) * 16 * d, vy: (-Math.random() * 14 - 4) * d,
+    s: (6 + Math.random() * 6) * d, r: Math.random() * 6, c: cols[i % cols.length]
+  });
+  if (!raf) loop();
+}
+function loop(){
+  cx.clearRect(0, 0, cv.width, cv.height);
+  ps.forEach(p => { p.vy += .4 * devicePixelRatio; p.x += p.vx; p.y += p.vy; p.r += .15;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+  ps = ps.filter(p => p.y < cv.height + 30);
+  raf = ps.length ? requestAnimationFrame(loop) : 0;
+  if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+// Tiup lilin
+const stage = document.getElementById("stage"), btn = document.getElementById("tiup"), msg = document.getElementById("pesan");
+btn.addEventListener("click", () => {
+  const off = stage.classList.toggle("off");
+  btn.textContent = off ? "Nyalakan lagi" : "Tiup lilinnya";
+  msg.textContent = off ? "Semoga semua doa Ibu untuk kami kembali ke Ibu, berlipat-lipat." : "";
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (off && !calm) boom();
+  if (off) setTimeout(() => document.getElementById("bag-kado").scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"}), calm ? 0 : 1600);
+});
+
+// Buka kado
+const kado = document.getElementById("kado"), surat = document.getElementById("isi-kado"), lbl = document.getElementById("label-kado");
+kado.addEventListener("click", () => {
+  const buka = kado.classList.toggle("buka");
+  surat.hidden = !buka;
+  kado.setAttribute("aria-expanded", buka);
+  lbl.textContent = buka ? "Tutup kadonya" : "Buka kadonya";
+  if (buka && !matchMedia("(prefers-reduced-motion: reduce)").matches) boom();
+});
+</script>
+</body>
+</html>
